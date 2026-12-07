@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "bluefile_b3": "b3:035da67e9696898e8bf89efe51f8cfdd1d9d8a930f22a897a7de8a7a90f83de4",
+  "manifest": {
+    "schema": 1,
+    "name": "degrau",
+    "version": "0.1.0",
+    "needs": {
+      "kazu": "^0.1.0",
+      "retsu": "^0.1.0"
+    },
+    "when": "anytime",
+    "sources": {},
+    "packages": [],
+    "runs": {},
+    "tools": [],
+    "checks": {},
+    "apps": {},
+    "catalog": null,
+    "tier": "toolchain"
+  },
+  "sources": {}
+}
