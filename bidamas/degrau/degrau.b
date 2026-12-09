@@ -13,9 +13,22 @@ a keyword.
 
 use("kazu", [:sum])
 use("retsu", %i[first flat_map is_empty last])
+use("tesuto", [:raises?])
 
+@doc """
+tier: one rung of a ladder: its name, the model it runs, its budget in
+micro-units and how many retries it gets before the step up.
+
+    tier(:ergo, "m", 100, 2).budget_micros #=> 100
+"""
 record tier(name, model, budget_micros, retries)
 
+@doc """
+escalation: the record of one climb: the typed refusal reason, the tier
+refused, the tier above it (or :human), and the artifact's BLAKE3.
+
+    escalation(:tests_failed, :a, :b, "b3:aa").to_tier #=> :b
+"""
 record escalation(reason, from_tier, to_tier, artifact_b3)
 
 @doc """
@@ -206,7 +219,11 @@ test "a broken ladder, a duplicate name and an unknown tier are each caught"
   assert not is_empty(problems([tier(:a, "m", 1, 1), tier(:a, "m", 1, 1)]))
   assert not is_empty(problems([tier(:a, "m", -1, 1)]))
   assert not is_empty(problems([tier(:a, "m", 1, -1)]))
-  assert (ladder([1]) rescue :caught) == :caught
-  assert (step_up(ladder([tier(:a, "m", 1, 1)]), :zzz) rescue :caught) ==
-    :caught
+  assert raises?(:bad_ladder, () -> ladder([1]))
+  assert raises?(:bad_ladder, () -> ladder([]))
+  assert raises?(
+    :unknown_tier,
+    () -> step_up(ladder([tier(:a, "m", 1, 1)]), :zzz)
+  )
+  assert not raises?(:bad_ladder, () -> ladder([tier(:a, "m", 1, 1)]))
 end
