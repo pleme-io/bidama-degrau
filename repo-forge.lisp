@@ -2,14 +2,14 @@
 ;; Edit this file + run `repo-forge migrate .` to rewrite artifacts.
 
 (defrepo bidama-degrau
-  :description "degrau (one stair step): a blue bidama: the tier ladder — escalation policy, one step up per typed gate refusal"
+  :description "degrau (one stair step): a blue bidama: the escalation policy over model grades, one step up per typed gate refusal"
   :kind :bidama-repo
   :visibility :public
-  :bidama (:gloss "the tier ladder — escalation policy, one step up per typed gate refusal")
+  :bidama (:gloss "the escalation policy over model grades, one step up per typed gate refusal")
 ;; archetype: bidama-repo
 ;; bindings:
 ;;   name = "degrau"
-;;   gloss = "the tier ladder — escalation policy, one step up per typed gate refusal"
-;;   description = "degrau (one stair step): a blue bidama: the tier ladder — escalation policy, one step up per typed gate refusal"
+;;   gloss = "the escalation policy over model grades, one step up per typed gate refusal"
+;;   description = "degrau (one stair step): a blue bidama: the escalation policy over model grades, one step up per typed gate refusal"
 ;;   recorded = ""
 )

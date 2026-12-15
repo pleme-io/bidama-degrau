@@ -1,4 +1,4 @@
-package("degrau", "0.1.0")
+package("degrau", "0.1.1")
 tier(:toolchain)
 needs("retsu", "^0.1")
 needs("kazu", "^0.1")
